@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Document</title>
+
+    <style>
+        /* Basic Reset and Setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: poppins;
+}
+
+body {
+    background-color: #f1f1f1; /* A neutral background for the surrounding page */
+}
+
+.contact-section {
+    max-width: 1000px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Placeholder for the image section */
+.image-placeholder {
+    height: 350px; /* Approximate height of the image in the design */
+    background-color: #eee;
+    /* In a real design, this is where you'd put the background image */
+    /* background: url('your-image.jpg') no-repeat center center/cover; */
+}
+
+/* Content Area Styling */
+.content-area {
+    padding: 30px;
+    background-color: #fffafa; /* Very light pink/off-white background color */
+}
+
+.content-area h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.content-area p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+/* Contact Details Styling */
+.contact-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 200px;
+}
+
+.contact-item .material-icons {
+    font-size: 24px;
+    margin-right: 15px;
+    color: #333;
+    margin-top: 5px; /* Align icon better with text */
+}
+
+.item-text strong {
+    display: block;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.item-text p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+/* Emphasis on "BAKERY ITEMS" text in the heading */
+h1 strong {
+    color: #a9907e; /* Accent color matching previous designs */
+}
+
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <section class="contact-section">
+        <!-- Image Area (Placeholder, as background image usually works better) -->
+        <div class="image-placeholder">
+          <img src="contact.png" alt="contact" height="310px"  >
+        </div>
+
+        <!-- Text Content Area -->
+        <div class="content-area">
+            <h1>We're here to help your **BAKERY ITEMS**</h1>
+            
+            <p>Have questions about our products, orders, or PACKAGE advice? Our team is happy to assist you.</p>
+
+            <p>Our team is always ready to assist you. Whether you're looking for course recommendations, facing technical issues, or simply want to share your thoughts we'd love to hear from you.</p>
+            
+            <div class="contact-details">
+                <div class="contact-item">
+                    <span class="material-icons"><img src="road.png" alt="road" height="50px"></span> <!-- Icon for Address -->
+                    <div class="item-text">
+                        <p>Address:</p>
+                        <p>123 Creative learn street, Roman City, TX 54321</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="material-icons"><img src="phone.png" alt="phone"></span> <!-- Icon for Phone -->
+                    <div class="item-text">
+                        <p>Phone:</p>
+                        <p>+1 234 567 890</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="material-icons"><img src="people.png" alt="people" height="50px"></span> <!-- Icon for Follow Us -->
+                    <div class="item-text">
+                        <p>Follow Us</p>
+                        <p>[Instagram, Facebook]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

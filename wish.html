@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+
+        .product-list-container {
+    width: 90%;
+    max-width: 1000px;
+}
+
+/* --- Header Row Styling --- */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    background-color: #e6d8c7; /* Beige color */
+    padding: 20px 25px;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #5d4037; margin: 10px;
+}
+   
+.header-item {
+    text-align: left;
+}
+
+/* --- Data Row Styling --- */
+.data-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: white;
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.data-item {
+    text-align: left;
+    color: #333;
+}
+
+.product-image {
+    width: 100px;
+    height: auto;
+    border-radius: 5px;
+}
+
+.product-name-text {
+    font-weight: bold;
+}
+
+.product-price-text {
+    color: #4CAF50; /* Green color for price */
+    font-weight: bold;
+}
+
+.product-status-text {
+    color: #4CAF50; /* Green color for Instock */
+}
+
+/* --- Action Footer Styling --- */
+.action-footer {
+    display: flex;
+    align-items: center;
+    margin-top: 50px;
+    padding: 10px 0;
+}
+
+.wishlist-link-text {
+    margin-right: 15px;
+    color: #333;
+}
+
+.link-box {
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: white;
+    font-size: 14px;
+    color: #666;
+    margin-right: 15px;
+}
+
+.copy-link-button, .add-to-cart-button {
+    background-color: #e6d8c7; /* Beige color for buttons */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #5d4037;
+    transition: background-color 0.3s;
+}
+
+.primary-cart-button, .footer-cart-button {
+     /* Matching the slightly darker "Add to Cart" buttons */
+    background-color: #d4c6b6; 
+}
+
+.copy-link-button:hover, .add-to-cart-button:hover {
+    background-color: #c2b4a3;
+}
+
+.clear-wishlist-link {
+    color: #e57373; /* Reddish color for 'Clear Wishlist' */
+    text-decoration: none;
+    margin-left: 50px; /* Large gap as seen in image */
+    margin-right: 15px;
+}
+
+/* --- Column Width Distribution (Approximate) --- */
+.product-col { flex-basis: 15%; }
+.names-col { flex-basis: 30%; }
+.price-col { flex-basis: 10%; }
+.date-col { flex-basis: 15%; }
+.status-col { flex-basis: 15%; }
+.action-col { flex-basis: 15%; text-align: right; }
+
+    </style>
+</head>
+<body>
+
+     <div id="header-placeholder"></div>
+
+    <div class="product-list-container">
+        <!-- Header Row -->
+        <div class="header-row">
+            <div class="header-item product-col">Product</div>
+            <div class="header-item names-col">Names</div>
+            <div class="header-item price-col">Price</div>
+            <div class="header-item date-col">Date Added</div>
+            <div class="header-item status-col">Stock Status</div>
+        </div>
+
+        <!-- Product Data Row -->
+        <div class="data-row">
+            <div class="data-item product-col">
+                <!-- Placeholder image for the cake -->
+                <img src="wishcake.png" alt="Birthday Browny Mac" class="product-image">
+            </div>
+            <div class="data-item names-col product-name-text">Birthday Browny Mac</div>
+            <div class="data-item price-col product-price-text">₹850</div>
+            <div class="data-item date-col">22 August 2025</div>
+            <div class="data-item status-col product-status-text">InStock</div>
+            <div class="data-item action-col">
+                <a href="cart.html" class="add-to-cart-button primary-cart-button">Add to Cart</a>
+            </div>
+        </div>
+        
+        <!-- Action/Footer Row -->
+        <div class="action-footer">
+            <span class="wishlist-link-text">Wishlist link</span>
+            <div class="link-box">
+                http/:example.com
+            </div>
+            <button class="copy-link-button">Copy link</button>
+            <a href="#" class="clear-wishlist-link">Clear Wishlist</a>
+            <a href="cart.html" class="add-to-cart-button footer-cart-button">Add to Cart</a>
+        </div>
+    </div>
+     
+
+     <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

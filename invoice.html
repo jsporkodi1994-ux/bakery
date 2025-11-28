@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     body {
+      background: #ffeef6;
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .header {
+      background: #d8aa73;
+      padding: 25px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .header > div {
+      text-align: left;
+      margin-right: 24px;
+      font-size: 16px;
+    }
+    .download-btn {
+      background: #fff;
+      border-radius: 16px;
+      border: none;
+      padding: 10px 18px;
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .main-box {
+      margin: 36px auto 0;
+      max-width: 800px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      padding: 24px;
+    }
+    .product-box {
+      display: flex;
+      align-items: center;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      padding: 16px 12px;
+      margin-bottom: 24px;
+      background: #fff;
+    }
+    .product-img {
+      width: 85px;
+      height: 85px;
+      object-fit: cover;
+      border-radius: 7px;
+      margin-right: 18px;
+    }
+    .product-details {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      font-size: 17px;
+      color: #222;
+    }
+    .order-date {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .order-price {
+      font-size: 16px;
+      color: #43a047;
+      font-weight: 600;
+      margin-left: auto;
+    }
+    .order-table {
+      width: 100%;
+      margin: 18px 0 28px;
+      border-collapse: separate;
+      border-spacing: 0 18px;
+    }
+    .order-table td {
+      background: #d8aa73;
+      padding: 15px 28px;
+      font-size: 17px;
+      border-radius: 5px;
+    }
+    .summary-row td {
+      background: none;
+      padding: 10px 0 0 0;
+      font-weight: 600;
+      font-size: 19px;
+      border-radius: 0;
+      color: #43a047;
+    }
+    .track-btn {
+      background: #d8aa73;
+      border-radius: 16px;
+      border: none;
+      padding: 11px 38px;
+      font-size: 17px;
+      font-family: inherit;
+      cursor: pointer;
+      color: #fff;
+      opacity: 0.7;
+      margin-top: 16px;
+    }
+    @media (max-width: 700px) {
+      .main-box { padding: 10px; }
+      .order-table td { padding: 10px 8px; font-size:15px;}
+    }
+  </style>
+</head>
+<body>
+
+    <div id="header-placeholder"></div>
+    <div class="header">
+    <div>
+      <div>Order ID</div>
+      <b>#SJKD456FH</b>
+    </div>
+    <div>
+      <div>Payment Method</div>
+      <b>G-PAY</b>
+    </div>
+    <div>
+      <div>Transaction Id</div>
+      <b>TF59DHJK</b>
+    </div>
+    <div>
+      <div>Estimate Delivery Date</div>
+      <b>28 June 2025</b>
+    </div>
+    <a href="invoicedownload.html" class="download-btn" >Download Invoice</a>
+  </div>
+
+  <div class="main-box">
+    <div class="product-box">
+      <img class="product-img" src="wishcake.png" alt="Birthday Browny Mac"/>
+      <div class="product-details">
+        <div>Birthday Browny Mac</div>
+      </div>
+      <div class="order-date">22 August 2025</div>
+      <div class="order-price">&#8377;850</div>
+    </div>
+
+    <table class="order-table">
+      <tr>
+        <td>Shipping</td>
+        <td style="text-align:right;">Rs.00.0</td>
+      </tr>
+      <tr>
+        <td>Taxes</td>
+        <td style="text-align:right;">Rs.00.0</td>
+      </tr>
+      <tr>
+        <td>Coupon Discount</td>
+        <td style="text-align:right;">Rs.150</td>
+      </tr>
+      <tr class="summary-row">
+        <td>Total</td>
+        <td style="text-align:right;">&#8377;850</td>
+      </tr>
+    </table>
+
+    <a href="track.html" class="track-btn" >Track Order</a>
+  </div>
+
+  <script>
+    function downloadInvoice() {
+      alert("Invoice download function not implemented yet.");
+      // To actually download, you'd generate a PDF or download the HTML
+    }
+  </script>
+
+  
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

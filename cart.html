@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+        body {
+    font-family: poppins;
+    background-color: #fcf6f9; /* Light pink background */
+    margin: 0;
+    padding: 40px;
+   margin: 100px;
+    align-items: center;
+}
+
+.checkout-container {
+    width: 90%;
+    max-width: 800px;
+}
+
+/* --- Product List Section --- */
+.product-list {
+    margin-bottom: 40px;
+}
+
+.table-header {
+    display: flex;
+    background-color: #e6d8c7; /* Beige header color */
+    padding: 15px 20px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 500;
+    color: #5d4037;
+}
+
+.product-item {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.col {
+    padding: 0 10px;
+}
+
+/* Column distribution matching the image layout */
+.product-col { flex-basis: 20%; }
+.names-col { flex-basis: 50%; }
+.quantity-col { flex-basis: 20%; text-align: right; }
+.price-col { flex-basis: 10%; text-align: right; }
+
+.product-image {
+    width: 100%;
+    max-width: 120px;
+    height: auto;
+    border-radius: 5px;
+    display: block;
+    margin: auto;
+}
+
+.product-name-text {
+    font-weight: bold;
+    color: #333;
+}
+
+.quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.quantity-selector button {
+    background-color: transparent;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #333;
+}
+
+.quantity-selector span {
+    padding: 0 10px;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+}
+
+.product-price-text, .total-price {
+    color: #4CAF50; /* Green color for prices */
+    font-weight: bold;
+    font-size: 18px;
+}
+
+
+/* --- Order Summary and Actions Section --- */
+.footer-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.order-summary {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    flex-basis: 40%;
+}
+
+.summary-header {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.summary-details {
+    margin-bottom: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #333; /* Dark button color */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.coupon-actions {
+    flex-basis: 55%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px; /* Align vertically with the summary box content */
+}
+
+.coupon-input-box {
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: white;
+    font-size: 14px;
+    color: #666;
+}
+
+.apply-coupon-button {
+    background-color: #e6d8c7; /* Beige button color */
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #5d4037;
+    width: fit-content;
+}
+
+.clear-cart-section {
+    position: relative;
+    margin-top: 20px;
+    width: fit-content;
+}
+
+.clear-cart-section::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #ccc;
+}
+
+.clear-cart-text {
+    position: relative;
+    background-color: #fcf6f9; /* Match body background */
+    padding: 0 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+
+      <div class="checkout-container">
+
+        <!-- Product List Section -->
+        <div class="product-list">
+            <div class="table-header">
+                <div class="col product-col">Product</div>
+                <div class="col names-col">Names</div>
+                <div class="col quantity-col">Quantity</div>
+            </div>
+            
+            <div class="product-item">
+                <div class="col product-col">
+                    <!-- Placeholder image for the cake -->
+                    <img src="wishcake.png" alt="Birthday Browny Mac" class="product-image">
+                </div>
+                <div class="col names-col">
+                    <span class="product-name-text">Birthday Browny Mac</span>
+                </div>
+                <div class="col quantity-col">
+                    <div class="quantity-selector">
+                        <button>-</button>
+                        <span>1</span>
+                        <button>+</button>
+                    </div>
+                </div>
+                <div class="col price-col">
+                    <span class="product-price-text">₹850</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Summary & Actions Section -->
+        <div class="footer-section">
+            <div class="order-summary">
+                <div class="summary-header">Order Summary</div>
+                <div class="summary-details">
+                    <div class="detail-row"><span>Items</span><span>1</span></div>
+                    <div class="detail-row"><span>Subtotal</span><span>Rs.1000</span></div>
+                    <div class="detail-row"><span>Shipping</span><span>Rs.00.0</span></div>
+                    <div class="detail-row"><span>Taxes</span><span>Rs.00.0</span></div>
+                    <div class="detail-row"><span>Coupen Discount</span><span>Rs.150</span></div>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span class="total-price">₹850</span>
+                </div>
+                <a href="bill.html" class="checkout-button">Proceed to checkout</a>
+            </div>
+
+            <div class="coupon-actions">
+                <div class="coupon-input-box">Coupencode</div>
+                <button class="apply-coupon-button">Apply coupen</button>
+                <div class="clear-cart-section">
+                    <span class="clear-cart-text">Clear Shopping cart</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

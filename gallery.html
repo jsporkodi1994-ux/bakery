@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+        *{font-family: poppins;}
+        .images{  margin: 100px 50px; padding: 100px;display: flex; gap: 50px;
+        justify-content: center;}
+        .ani{display: flex; justify-content: center; gap: 20px;
+  position: relative; /* Allows absolute positioning of the image inside */
+  width: 100%;
+  height: 200px; /* Adjust as needed */
+  overflow: hidden; /* Hides the image when it moves outside the container */
+}
+    .anim {
+  position: absolute;
+    /* Start the image completely off the left side of the container */
+    left: -100%; 
+    animation: moveLeftToRight 5s linear infinite; /* 5s duration, linear speed, infinite loop */
+    width: 300px; /* Adjust image width as needed */
+    height: 300px;
+
+}
+
+@keyframes moveLeftToRight {
+    0% {
+        transform: translateX(0); /* Start position relative to its -100% left position */
+    }
+    100% {
+        /* Move right by 100vw (viewport width) plus 100% of its own width */
+        transform: translateX(calc(100vw + 100%));
+    }
+}
+
+.anim1{
+  position: absolute;
+    /* Start the image completely off the left side of the container */
+    left: -100%; 
+    animation: moveLeftToRight 5s linear infinite; /* 5s duration, linear speed, infinite loop */
+    width: 300px; /* Adjust image width as needed */
+    height: 300px;
+
+}
+
+@keyframes moveLeftToRight {
+    0% {
+        transform: translateX(0); /* Start position relative to its -100% left position */
+    }
+    100% {
+        /* Move right by 100vw (viewport width) plus 100% of its own width */
+        transform: translateX(calc(100vw + 100%));
+    }
+}
+
+
+.anim2{
+  position: absolute;
+    /* Start the image completely off the left side of the container */
+    left: -100%; 
+    animation: moveLeftToRight 5s linear infinite; /* 5s duration, linear speed, infinite loop */
+    width: 300px; /* Adjust image width as needed */
+    height: 300px;
+
+}
+
+@keyframes moveLeftToRight {
+    0% {
+        transform: translateX(0); /* Start position relative to its -100% left position */
+    }
+    100% {
+        /* Move right by 100vw (viewport width) plus 100% of its own width */
+        transform: translateX(calc(100vw + 100%));
+    }
+}
+
+    .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Use CSS Grid for the 4-column layout */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Creates four equal columns */
+    gap: 30px; /* Space between the columns/cards */
+}
+
+.product-card {
+    /* Ensures consistent presentation for all cards */
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Styles for the images in each column */
+.product-image {
+    width: 100%;
+    /* Maintain aspect ratio and look like the original image */
+    aspect-ratio: 3 / 4; 
+    object-fit: cover;
+    margin-bottom: 15px;
+    /* Optional: add subtle box shadow or border if desired, not strictly required for layout */
+}
+
+/* Product Titles (e.g., Decadent Chocolate Cake) */
+.product-card h2 {
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Product Descriptions */
+.product-card p {
+    font-size: 0.9rem;
+    color: #777;
+    margin: 0;
+}
+    </style>
+</head>
+<body>
+   <div id="header-placeholder"></div>
+
+    <section class="gallery">
+        <h1 style="text-align: center;">Gallery</h1>
+        <h2 style="text-align: center;">Our delicious creation</h2>
+        <p style="text-align: center;">from artisan breads to decadent pastries, each item-text<br>
+        is crafted with love and the finest ingredients</p>
+
+        <div class="images">
+            <img src="g1.png" alt="pastry" height="300px" width="200px">
+            <img src="g2.png" alt="pastry" height="300px" width="200px" >
+            <img src="g3.png" alt="pastry" height="300px" width="200px" >
+            <img src="g4.png" alt="pastry" height="300px" width="200px" >
+        </div>
+        <div class="ani">
+            <img src="surprise.png" alt="surprise" height="300px" width="300px">
+            <img src="g5.png" alt="pastry" height="300px" width="300px" class="anim">
+            <img src="g6.png" alt="pastry" height="300px" width="300px" class="anim1">
+            <img src="g7.png" alt="pastry" height="300px" width="300px" class="anim2">
+        </div>
+<br><br><br>
+
+    </section>
+    <section class="product-showcase-section">
+        <div class="container">
+            <!-- Grid Layout Container for the four items -->
+            <div class="product-grid">
+
+                <!-- Product 1: Chocolate Cake -->
+                <div class="product-card">
+                    <img src="g3.png" alt="Decadent chocolate cake" class="product-image">
+                    <h2>Decadent Chocolate Cake</h2>
+                    <p>Rich chocolate layers with smooth ganache frosting</p>
+                </div>
+
+                <!-- Product 2: Croissants -->
+                <div class="product-card">
+                    <img src="g4.png" alt="Flaky buttery croissants" class="product-image">
+                    <h2>Buttery Croissants</h2>
+                    <p>Flaky, buttery pastries baked fresh every morning</p>
+                </div>
+
+                <!-- Product 3: Sourdough -->
+                <div class="product-card">
+                    <img src="g2.png" alt="Traditional sourdough loaf" class="product-image">
+                    <h2>Artisan Sourdough</h2>
+                    <p>Traditional sourdough with a perfect crust and tangy flavor</p>
+                </div>
+
+                <!-- Product 4: Bagels -->
+                <div class="product-card">
+                    <img src="g1.png" alt="Hand-rolled bagels" class="product-image">
+                    <h2>Artisan Bagels</h2>
+                    <p>Hand-rolled bagels with various toppings and flavors</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+   <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

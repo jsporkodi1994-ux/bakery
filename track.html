@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .tracking-container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .tracking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .tracking-header h2 {
+      margin: 0;
+    }
+
+    .order-id {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin: 30px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      top: 25px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #ddd;
+      z-index: 0;
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+      width: 20%;
+    }
+
+    .step .circle {
+      width: 20px;
+      height: 20px;
+      margin: auto;
+      border-radius: 50%;
+      background: #ddd;
+      position: relative;
+    }
+
+    .step.completed .circle {
+      background: #4CAF50;
+    }
+
+    .step.completed .circle::after {
+      content: '✔';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      color: #fff;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .step .label {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .step .timestamp {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .product-info img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-details {
+      flex: 1;
+    }
+
+    .product-details h3 {
+      margin: 0 0 10px;
+    }
+
+    .product-details .price {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .product-details .delivery {
+      color: #f39c12;
+      font-weight: bold;
+    }
+  </style>
+
+</head>
+<body>
+    
+    <div id="header-placeholder"></div>
+    <div class="tracking-container">
+    <div class="tracking-header">
+      <h2>Order Tracking</h2>
+      <div class="order-id">Order ID: SJKD456FH</div>
+    </div>
+
+    <div class="timeline">
+      <div class="step completed">
+        <div class="circle"></div>
+        <div class="label">Order Placed</div>
+        <div class="timestamp">28 June 2025, 11 AM</div>
+      </div>
+      <div class="step completed">
+        <div class="circle"></div>
+        <div class="label">Accepted</div>
+        <div class="timestamp">28 June 2025, 11:15 AM</div>
+      </div>
+      <div class="step">
+        <div class="circle"></div>
+        <div class="label">In Progress</div>
+        <div class="timestamp">Expected: 28 June 2025</div>
+      </div>
+      <div class="step">
+        <div class="circle"></div>
+        <div class="label">On The Way</div>
+        <div class="timestamp">Expected: 28 June 2025</div>
+      </div>
+      <div class="step">
+        <div class="circle"></div>
+        <div class="label">Delivered</div>
+        <div class="timestamp">Expected: 28 June 2025</div>
+      </div>
+    </div>
+
+    <div class="product-info">
+      <img src="wishcake.png" alt="Birthday Browny Mac">
+      <div class="product-details">
+        <h3>Birthday Browny Mac</h3>
+        <div class="delivery">Expected Delivery: 22 August 2025</div>
+        <div class="price">₹850</div>
+      </div>
+    </div>
+  </div>
+   <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+
+</body>
+</html>

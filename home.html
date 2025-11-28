@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f7f7f7; /* Light background for contrast */
+}
+
+.banner-container {
+    display: flex; /* Use flexbox for a two-column layout */
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden; /* Ensures borders/shadows are contained */
+}
+
+.text-content, .image-content {
+    flex: 1; /* Both columns take up equal space */
+    padding: 40px;
+}
+
+.text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+p {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #e67e22; /* Accent color */
+}
+
+.cta-text span {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.buttons-section {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-shop, .btn-enquiry {
+    padding: 10px 25px;
+    border: 2px solid #e67e22;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-shop {
+    background-color: #e67e22;
+    color: #fff;
+}
+
+.btn-shop:hover {
+    background-color: #d35400;
+}
+
+.btn-enquiry {
+    background-color: #fff;
+    color: #e67e22;
+}
+
+.btn-enquiry:hover {
+    background-color: #f7f7f7;
+}
+
+.ratings-section {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ratings-section p {
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Image styling */
+.image-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Responsive design: stack columns vertically on smaller screens */
+@media (max-width: 768px) {
+    .banner-container {
+        flex-direction: column;
+    }
+
+    .text-content, .image-content {
+        padding: 20px;
+    }
+}
+
+.promo-header {
+    margin-bottom: 40px;
+    padding-top: 20px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.promo-header h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.season {
+    color: #000;
+}
+
+.bakery-text {
+    color: #e67e22; /* A warm orange color */
+    margin-left: 5px;
+}
+
+.get, .off {
+    margin-left: 15px;
+    color: #000;
+}
+
+.offer {
+    color: #2ecc71; /* A green color for the discount */
+}
+
+/* Categories Container (Flexbox) */
+.categories-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Space between cards */
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Category Card Styling */
+.category-card {
+    position: relative;
+    flex: 1;
+    max-width: 300px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    background-color: #f9f9f9;
+    /* This transforms the square div into the rounded shape shown */
+    border-bottom-left-radius: 60px;
+    border-top-right-radius: 60px;
+}
+
+.category-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    /* The image itself might need custom cropping to match the source image style */
+    padding-bottom: 50px; /* Make space for the label */
+     animation: fadeInOut 4s linear infinite;
+}
+@keyframes fadeInOut {
+    0% {
+        opacity: 0; /* Start fully transparent */
+    }
+    50% {
+        opacity: 1; /* Halfway point: fully opaque (fade in) */
+    }
+    100% {
+        opacity: 0; /* End point: fully transparent (fade out) */
+    }
+}
+
+.card-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #fff; /* White background for the label area */
+    color: #000;
+    padding: 15px 0;
+    font-weight: 600;
+    font-size: 1rem;
+    /* Mimic the rounded bottom shape from the parent container */
+    border-bottom-left-radius: 60px; 
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .categories-container {
+        flex-wrap: wrap; /* Wrap to new lines on smaller screens */
+    }
+
+    .category-card {
+        flex-basis: calc(50% - 30px); /* Two cards per row on medium screens */
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .promo-header h2 {
+        font-size: 1.5rem;
+    }
+    .categories-container {
+        flex-direction: column; /* Stack vertically on small screens */
+        align-items: center;
+    }
+    .category-card {
+        max-width: 90%;
+        margin-bottom: 20px;
+    }
+}
+
+    .highlight-orange {
+    color: #e67e22; /* Approximate orange color from image */
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* --- Section 1: About Us --- */
+.about-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 5%;
+    max-width: 1200px;
+    margin: auto;
+    gap: 40px;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-image {
+    flex: 1;
+    text-align: right;
+}
+
+.about-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px; /* Optional: adds soft corners */
+}
+
+.tagline {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* --- Section 2: FAQs (Accordion Styling) --- */
+.faq-section {
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: auto;
+    text-align: center;
+}
+
+.faq-container {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: auto;
+    text-align: left;
+}
+
+.faq-item {
+    border-bottom: 1px solid #eee;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-toggle {
+    display: none; /* Hide the actual checkbox input */
+}
+
+.faq-question {
+    display: block;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    position: relative;
+    color: #333;
+}
+
+/* Add dropdown arrow symbol using CSS pseudo-element */
+.faq-question::after {
+    content: '⌵'; /* Unicode character for a checkmark or arrow */
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+    transition: transform 0.3s ease;
+}
+
+/* Rotate arrow when checkbox is checked (expanded) */
+.faq-toggle:checked + .faq-question::after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background-color: #f9f9f9;
+}
+
+.faq-answer p {
+    padding-bottom: 15px;
+    margin-top: 0;
+    color: #666;
+}
+
+/* Show the answer content when checkbox is checked */
+.faq-toggle:checked ~ .faq-answer {
+    max-height: 200px; /* Needs to be large enough to contain content */
+}
+
+
+/* --- Section 3: Value Propositions --- */
+.value-props {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 40px auto 20px auto;
+}
+
+.prop-item {
+    flex: 1;
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    /* Using background colors approximated from the image icons */
+}
+
+.icon-placeholder {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 10px auto;
+    /* Placeholder background colors */
+}
+
+.shipping { background-color: #ffb6c1; /* Pink */ }
+.payment { background-color: #dda0dd; /* Purple */ }
+.support { background-color: #ffecb3; /* Yellow */ }
+
+
+.prop-item h4 {
+    margin: 10px 0 5px 0;
+    color: #000;
+}
+
+.prop-item p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* --- Responsive Design (Basic) --- */
+@media (max-width: 768px) {
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-image {
+        margin-top: 20px;
+    }
+
+    .about-image img {
+        width: 70%;
+    }
+
+    .value-props {
+        flex-direction: column;
+    }
+}
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+     <div class="banner-container">
+        <div class="text-content">
+            <h1>Baked Fresh Loved Always</h1>
+            <p class="tagline">Start your day with the comforting aroma of freshly baked delights</p>
+            <p>At our bakery, every loaf, pastry, and cake is crafted with premium ingredients and heartfelt passion.</p>
+            <p class="cta-text">Discover The joy of <br> <span>Baked with love, served with a smile</span></p>
+
+            <div class="buttons-section">
+                <a href="#" class="btn-shop">Shop Now</a>
+                <a href="#" class="btn-enquiry">Enquiry</a>
+            </div>
+
+            <div class="ratings-section">
+                <!-- Placeholder for ratings and trust badges -->
+                <div class="trust-badges">
+                    <!-- Images for trust badges would go here -->
+                </div>
+                <p><strong>4.9k Ratings+</strong> <br> Trusted by 50k customers</p>
+            </div>
+        </div>
+
+        <div class="image-content">
+            <!-- Placeholder for the main chef image -->
+            <img src="chefhome.png" alt="Smiling chef presenting food">
+        </div>
+    </div>
+     
+     <header class="promo-header">
+        <p class="section-title">Find Your categories</p>
+        <h2>
+            <span class="season">SEASON</span>
+            <span class="bakery-text">Bakery</span>
+            <span class="get">GET</span>
+            <span class="offer">30% OFF</span>
+        </h2>
+    </header>
+
+    <main class="categories-container">
+        <!-- Category Card 1: Cakes -->
+        <div class="category-card">
+            <!-- Placeholder for Cakes Image -->
+            <img src="whitecake.png" alt="Cakes">
+            <div class="card-label">Cakes</div>
+        </div>
+
+        <!-- Category Card 2: Cookies & Biscuits -->
+        <div class="category-card">
+             <!-- Placeholder for Cookies & Biscuits Image -->
+            <img src="biscuit.png" alt="Cookies & Biscuits">
+            <div class="card-label">Cookies & Biscuits</div>
+        </div>
+
+        <!-- Category Card 3: Breads -->
+        <div class="category-card">
+             <!-- Placeholder for Breads Image -->
+            <img src="bread.png" alt="Breads">
+            <div class="card-label">Breads</div>
+        </div>
+    </main>
+
+     <section class="about-section">
+        <div class="about-content">
+            <h2>About us</h2>
+            <p class="tagline">Crafting Sweet Moments One Bake at a Time</p>
+            <p>At <span class="highlight-orange">Bakery</span> we believe baking is more than just a recipe - it's an emotion. From our cozy kitchen to your table, each treat is baked with love passion and a pinch of perfection.</p>
+            <p>We started our journey with a simple idea: to spread happiness through the aroma of freshly baked goodies. Every cake croissant and cookie we make reflects our commitment to quality ingredients, traditional methods, and innovative flavors that keep you coming back for more.</p>
+        </div>
+        <div class="about-image">
+            <!-- Placeholder for the chef image -->
+            <img src="ladychef.png" alt="Smiling baker holding a tray of baked goods">
+        </div>
+    </section>
+
+    <!-- Section 2: Frequently Asked Questions (Accordion Style) -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-container">
+            <!-- FAQ Item 1 (Expanded in image) -->
+            <div class="faq-item">
+                <input type="checkbox" id="faq1" class="faq-toggle" checked>
+                <label for="faq1" class="faq-question">1. Do you bake fresh every day?</label>
+                <div class="faq-answer">
+                    <p>Yes! All our products are freshly baked every morning using high-quality ingredients. We believe in delivering warm, delicious treats straight from our oven to your hands.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 (Collapsed in image) -->
+            <div class="faq-item">
+                <input type="checkbox" id="faq2" class="faq-toggle">
+                <label for="faq2" class="faq-question">2. Do you offer custom cakes for special occasions?</label>
+                <div class="faq-answer">
+                    <p>Delivery times vary based on your location and the product availability. Most orders are delivered within 5-10 business days. Custom-made items may take longer.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 (Collapsed in image) -->
+            <div class="faq-item">
+                <input type="checkbox" id="faq3" class="faq-toggle">
+                <label for="faq3" class="faq-question">3. Can I pre-order for a specific date?</label>
+                <div class="faq-answer">
+                    <p>Yes, we accept pre-orders for specific dates. You can schedule your delivery or pickup in advance through our website or by calling our store.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Value Propositions (Footer Icons) -->
+    <section class="value-props">
+        <div class="prop-item">
+            
+            <div class="icon-placeholder shipping"><img src="shipping.png" alt="shipping" width="100px" height="100px"></div>
+            <h4>Free shipping</h4>
+            <p>Free shipping on all your order</p>
+        </div>
+        <div class="prop-item">
+            <!-- Placeholder for Secure Payment Icon -->
+            <div class="icon-placeholder payment"><img src="security.png" alt="shipping" width="100px" height="100px"></div>
+            <h4>Secure payment</h4>
+            <p>We ensure your money is safe.</p>
+        </div>
+        <div class="prop-item">
+            <!-- Placeholder for 24/7 Support Icon -->
+            <div class="icon-placeholder support"><img src="247.png" alt="shipping" width="100px" height="100px"></div>
+            <h4>24/7 Customer support</h4>
+            <p>Instant access to success.</p>
+        </div>
+    </section>
+
+
+     <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

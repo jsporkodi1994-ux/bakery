@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+    font-family: 'Helvetica', Arial, sans-serif;
+    background-color: #fcf6f9; /* Light pink background */
+    margin: 0;
+    padding: 40px;
+   
+    justify-content: center;
+}
+
+.page-container {
+    width: 90%;
+    max-width: 800px;
+}
+
+/* --- Product Details Row Styling --- */
+.product-details-row {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.product-image {
+    width: 100px;
+    height: auto;
+    border-radius: 5px;
+    display: block;
+}
+
+/* Column distribution matching the image layout */
+.product-image-col { flex-basis: 15%; }
+.product-info-col { flex-basis: 45%; padding-left: 10px; font-weight: bold; }
+.product-date-col { flex-basis: 25%; text-align: right; }
+.product-price-col { flex-basis: 15%; text-align: right; }
+
+.price-text, .total-price {
+    color: #4CAF50; /* Green color for prices */
+    font-weight: bold;
+}
+
+
+/* --- Main Content Area and Order Summary Section --- */
+.main-content-area {
+    display: flex;
+    gap: 40px;
+}
+
+.order-summary-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    flex-basis: 40%;
+}
+
+.header {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.summary-details {
+    margin-bottom: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    font-size: 14px;
+    color: #555;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+}
+
+.payment-option-text {
+    flex-basis: 55%;
+    margin-top: 10px;
+    color: #555;
+}
+body {
+  font-family: poppins;
+  background: #ffeef6;
+  min-height: 100vh;
+  
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: #ffffff;
+  padding: 20px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  width: 400px;
+}
+
+/* second and third screens background like your image */
+#step-gpay,
+#step-details {
+  background: #d8aa73;
+}
+
+h3 {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.label {
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.payment-options {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.payment-options li {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.payment-options li:hover {
+  color: #6c3ef5;
+}
+
+.upi-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 12px 0 20px;
+}
+
+.primary-btn {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-radius: 20px;
+  background: #000000;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 300;
+}
+
+.back-btn {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  border: 1px solid #000;
+  background: transparent;
+  cursor: pointer;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.field input {
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.hidden {
+  display: none;
+}
+.primary-btn:hover{ text-transform: ✅;}
+    </style>
+</head>
+<body>
+     <div id="header-placeholder"></div>
+
+      <div class="page-container">
+
+        <!-- Product Details Row -->
+        <div class="product-details-row">
+            <div class="product-image-col">
+                <!-- Placeholder image for the cake -->
+                <img src="wishcake.png" alt="Birthday Browny Mac" class="product-image">
+            </div>
+            <div class="product-info-col">
+                <span class="product-name-text">Birthday Browny Mac</span>
+            </div>
+            <div class="product-date-col">
+                <span class="date-text">22 August 2025</span>
+            </div>
+            <div class="product-price-col">
+                 <!-- The text in the image is '₹850' -->
+                <span class="price-text">₹850</span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content-area">
+            <!-- Order Summary Card -->
+            <div class="order-summary-card">
+                <div class="header">Order Summary</div>
+                <div class="summary-details">
+                    <div class="detail-row"><span>Items</span><span>1</span></div>
+                    <div class="detail-row"><span>Subtotal</span><span>Rs.1000</span></div>
+                    <div class="detail-row"><span>Shipping</span><span>Rs.00.0</span></div>
+                    <div class="detail-row"><span>Taxes</span><span>Rs.00.0</span></div>
+                    <div class="detail-row"><span>Coupen Discount</span><span>Rs.150</span></div>
+                </div>
+                <div class="summary-total">
+                    <span>Total</span>
+                     <!-- The text in the image is '₹850' -->
+                    <span class="total-price">₹850</span>
+                </div>
+            </div>
+
+    <div id="step-choose" class="card">
+    <h3>Choose payment</h3>
+    <ul class="payment-options">
+      <li onclick="openGooglePay()">Google pay</li>
+      <li>Phone pay</li>
+      <li>Pay pal</li>
+    </ul>
+  </div>
+
+  <div id="step-gpay" class="card hidden">
+    <h3>Payment options</h3>
+    <p class="label">UPI PAYMENT :</p>
+
+    <div class="upi-box">
+      <!-- replace with your logos/images -->
+      <span>GPay</span>
+      <span>PhonePe</span>
+      <span>PayPal</span>
+    </div>
+
+    <button class="primary-btn" onclick="openDetails()">
+      Enter a Details
+    </button>
+
+    <button class="back-btn" onclick="backToChoose()">
+      Back
+    </button>
+  </div>
+
+  <div id="step-details" class="card hidden">
+    <h3>Enter Google Pay details</h3>
+
+    <label class="field">
+      UPI ID
+      <input type="text" placeholder="example@okbank" />
+    </label>
+
+    <label class="field">
+      Amount
+      <input type="number" placeholder="₹0.00" />
+    </label>
+
+    <a href="invoice.html" class="primary-btn">confirm Payment</a>
+
+    
+  </div>
+
+    <script>
+        function show(id) {
+  document.getElementById('step-choose').classList.add('hidden');
+  document.getElementById('step-gpay').classList.add('hidden');
+  document.getElementById('step-details').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function openGooglePay() {
+  show('step-gpay');
+}
+
+function openDetails() {
+  show('step-details');
+}
+
+function backToChoose() {
+  show('step-choose');
+}
+
+function backToGpay() {
+  show('step-gpay');
+}
+
+    </script>
+
+
+
+</div>
+        </div>
+    </div>
+
+
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

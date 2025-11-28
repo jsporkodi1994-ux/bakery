@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+        body {
+    font-family: poppins;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.container1 {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 200px;
+     /* Placeholder for the candle image */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box; margin: 20px;
+}
+
+.filter-options {
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.filter-options .arrow {
+    margin-left: 10px;
+}
+
+/* Main Content and Grid Styling */
+.main-content1 {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.product-grid {
+    display: grid;
+    /* Creates 3 columns for desktop views */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Ensures consistent image height visual across different placeholders */
+    aspect-ratio: 16 / 9; 
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    position: relative;
+    flex-grow: 1;
+}
+
+.heart-icon {
+    position: absolute;
+    top: -5px;
+    right: 10px;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+}
+
+.product-title {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    font-weight: normal;
+    color: #555;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: black;
+}
+
+.add-link {
+    color: #999;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.buy-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #ff007f; /* A bright pink color matching the image */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Basic Responsiveness */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Stack sidebar and content on mobile */
+    }
+    .sidebar {
+        width: 100%;
+        height: 200px; /* Shorter sidebar on mobile */
+        background-position: top center;
+    }
+    .product-grid {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+    }
+}
+.mainpic{animation: fadeInOut 4s linear infinite;}
+
+
+@keyframes fadeInOut {
+    0% {
+        opacity: 0; /* Start fully transparent */
+    }
+    50% {
+        opacity: 1; /* Halfway point: fully opaque (fade in) */
+    }
+    100% {
+        opacity: 0; /* End point: fully transparent (fade out) */
+    }
+}  
+    </style>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <img src="category.png" alt="pastry" height="500px" width="2000px" class="mainpic">
+    <h1 style="text-align: center;">Categories</h1>
+
+     <div class="container1">
+        <!-- Left Sidebar/Image Section -->
+        <div class="sidebar">
+            <a href="shop.html" class="filter-options">
+                Filter Options 
+            </a>
+           <img src="frame.png" alt="frame" width="200px" class="mainpic">
+        </div>
+
+        <!-- Main Product Grid Section -->
+        <div class="main-content1">
+            <div class="product-grid">
+                <!-- Product Card 1: Pastries -->
+                <div class="card">
+                    <img src="pastry.png" alt="Pastries" class="product-img">
+                    <div class="card-body">
+                        <div class="heart-icon">♡</div>
+                        <p class="product-title">Pastries</p>
+                        <div class="price-row">
+                            <span class="price">$349</span>
+                            <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 2: Bread and biscuits -->
+                <div class="card">
+                    <img src="bread and biscuit.png" alt="Bread and biscuits" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Bread and biscuits</p>
+                        <div class="price-row">
+                            <span class="price">$747</span>
+                           <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 3: Birthday Cakes Butter -->
+                <div class="card">
+                    <img src="bdaycake.png" alt="Birthday Cake" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Birthday Cakes Butter</p>
+                        <div class="price-row">
+                            <span class="price">$658</span>
+                           <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 4: Muffins & Cupcakes -->
+                <div class="card">
+                    <img src="muffins.png" alt="Muffins & Cupcakes" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Muffins & Cupcakes</p>
+                        <div class="price-row">
+                            <span class="price">$566</span>
+                           <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 5: Pies & Tarts -->
+                <div class="card">
+                    <img src="pies.png" alt="Pies & Tarts" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Pies & Tarts</p>
+                        <div class="price-row">
+                            <span class="price">$445</span>
+                           <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 6: Savory Bakes -->
+                 <div class="card">
+                    <img src="savary.png" alt="Savory Bakes" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Savory Bakes</p>
+                        <div class="price-row">
+                            <span class="price">$398</span>
+                            <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                 <div class="card">
+                    <img src="gifts.png" alt="Gift" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Muffins & Cupcakes</p>
+                        <div class="price-row">
+                            <span class="price">$566</span>
+                           <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 5: Pies & Tarts -->
+                <div class="card">
+                    <img src="g5.png" alt="gold" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Pies & Tarts</p>
+                        <div class="price-row">
+                            <span class="price">$445</span>
+                           <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+
+                <!-- Product Card 6: Savory Bakes -->
+                 <div class="card">
+                    <img src="vegan.png" alt="vegan" class="product-img">
+                    <div class="card-body">
+                         <div class="heart-icon">♡</div>
+                        <p class="product-title">Savory Bakes</p>
+                        <div class="price-row">
+                            <span class="price">$398</span>
+                            <a href="cart.html" class="add-link">Add</a>
+                        </div>
+                        <a href="cart.html" class="buy-button">Buy now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>

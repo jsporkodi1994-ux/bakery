@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    <title>Document</title>
+    <style>
+        body {
+    font-family:poppins;
+    background-color: #fff;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+.blog-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Styling for the main header titles */
+.section-titles {
+    margin-bottom: 50px;
+}
+
+.section-titles h1 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.section-titles p {
+    font-size: 1rem;
+    color: #888;
+}
+
+/* Layout for the three blog cards using Flexbox */
+.blog-cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Space between cards */
+    align-items: flex-start; /* Aligns items to the top so descriptions line up */
+}
+
+.blog-card {
+    /* Set a base width for the cards */
+    width: 300px; 
+    text-align: left;
+}
+
+.card-image {
+    width: 100%;
+    height: auto;
+    /* This creates the specific smooth, rounded corner look from the image */
+    border-radius: 20px; 
+    object-fit: cover;
+    display: block;
+    margin-bottom: 15px;
+}
+.card-image1 {
+    width: 100%;
+    height: auto;
+    /* This creates the specific smooth, rounded corner look from the image */
+    border-radius: 20px; 
+    object-fit: cover;
+    display: block;
+    margin-bottom: 15px;animation: fadeInOut 4s linear infinite;
+}
+@keyframes fadeInOut {
+    0% {
+        opacity: 0; /* Start fully transparent */
+    }
+    50% {
+        opacity: 1; /* Halfway point: fully opaque (fade in) */
+    }
+    100% {
+        opacity: 0; /* End point: fully transparent (fade out) */
+    }
+}  
+
+.card-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.card-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #888;
+    line-height: 1.4;
+}
+
+.card-content .date {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Specific styling for the center descriptive card */
+.blog-description-card {
+    /* Center card image is slightly taller in the source image */
+    margin-top: -20px; 
+    padding-top: 20px; 
+}
+
+.description-text {
+    /* The center text block uses the same styling rules */
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Use CSS Grid for the 3-column layout */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Creates three equal columns */
+    gap: 40px; /* Space between the columns */
+}
+
+.promo-column {
+    /* Each column acts as a container for text and image */
+    text-align: left;
+}
+
+/* Styles for the images in each column */
+.promo-image {
+    width: 100%;
+    height: auto;
+    /* Creates the rounded corners as seen in the image */
+    border-radius: 15px; 
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+.promo-image1 {
+    width: 100%;
+    height: auto;
+    /* Creates the rounded corners as seen in the image */
+    border-radius: 15px; 
+    object-fit: cover;
+    margin-bottom: 20px;animation: fadeInOut 4s linear infinite;
+}
+@keyframes fadeInOut {
+    0% {
+        opacity: 0; /* Start fully transparent */
+    }
+    50% {
+        opacity: 1; /* Halfway point: fully opaque (fade in) */
+    }
+    100% {
+        opacity: 0; /* End point: fully transparent (fade out) */
+    }
+}
+
+/* Main titles like "Banking with fun flour & memories" */
+.promo-column h2 {
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    color: #444;
+}
+
+/* Subheadings like "Family & Baking" */
+.promo-column h3 {
+    font-size: 1rem;
+    margin: 0 0 5px 0;
+    color: #666;
+}
+
+/* Dates */
+.promo-column .date {
+    font-size: 0.8rem;
+    color: #999;
+    margin: 0 0 15px 0;
+}
+
+/* Descriptive text */
+.promo-column p {
+    font-size: 0.9rem;
+    color: #777;
+    margin: 0;
+}
+
+    </style>
+</head>
+<body>
+
+     <div id="header-placeholder"></div>
+     <section class="blog-section">
+        <!-- Main Section Titles -->
+        <div class="section-titles">
+            <h1>Freshly Baked Stories Our Blogs</h1>
+            <p>From Our Oven to Your Inbox</p>
+        </div>
+
+        <!-- Blog Cards Container -->
+        <div class="blog-cards-container">
+            <!-- Card 1: Sponge Cake -->
+            <div class="blog-card">
+                <!-- Placeholder image for the first card, styled for rounded corners -->
+                <img src="cake.png" alt="Perfect sponge cake with candles" class="card-image">
+                <div class="card-content">
+                    <h3>Perfect sponge Cake</h3>
+                    <p class="date">Aug, 14.2025</p>
+                    <p class="tag">Birthday cake</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Baker & Description -->
+            <div class="blog-card blog-description-card">
+                <!-- Placeholder image for the baker, styled for rounded corners -->
+                <img src="chef.png" alt="Baker decorating a chocolate cake" class="card-image1">
+                <div class="card-content">
+                    <!-- The main descriptive text for the center card -->
+                    <p class="description-text">
+                        Discover the art, science, and love behind baking. From seasonal recipes to behind-the scenes stories stay connected with the warmth of our bakery.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Card 3: Choco Elite Cake -->
+            <div class="blog-card">
+                 <!-- Placeholder image for the third card, styled for rounded corners -->
+                <img src="blend.png" alt="Mixing chocolate batter" class="card-image">
+                <div class="card-content">
+                    <h3>Choco Elite Cake</h3>
+                    <p class="date">Aug, 14.2025</p>
+                    <p class="tag">Child special</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section class="promotions-section">
+        <div class="container">
+            <!-- Grid Layout Container -->
+            <div class="grid-layout">
+
+                <!-- Column 1: Baking with little one -->
+                <div class="promo-column">
+                    <img src="cutting.png" alt="Hands kneading dough" class="promo-image">
+                    <h2>Banking with fun flour & memories</h2>
+                    <p class="date">Aug, 14.2025</p>
+                    <h3>Family & Baking</h3>
+                    <p>Tips and a simple sug cookle recipe for baking with your little one</p>
+                </div>
+
+                <!-- Column 2: A day in our Bakery -->
+                <div class="promo-column">
+                    <img src="team.PNG" alt="Chefs preparing food" class="promo-image1">
+                    <h2>Behind the scences A day in our Bakery</h2>
+                    <p class="date">Aug, 14.2025</p>
+                    <h3>Our story</h3>
+                    <p>Take a look at what goes on in our bakery we believe in creating memorable experiences through flavor, freshness, and friendly service.</p>
+                </div>
+
+                <!-- Column 3: Top 5 Flavours -->
+                <div class="promo-column">
+                    <img src="cake2.png" alt="Sponge cake with a slice cut" class="promo-image">
+                    <h2>Top 5 Flavours must try our bakery</h2>
+                    <p class="date">Aug,14.2025</p>
+                    <h3>Seasonal Favourites</h3>
+                    <p>discover our favourite seasonal ingredients.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <div id="footer-placeholder"></div>
+     <script>
+        function includeHTML(file, targetId) {
+    fetch(file)
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById(targetId).innerHTML = data;
+        })
+        .catch(error => console.error('Error loading HTML:', error));
+}
+
+// Call the function for the header and footer
+includeHTML('header.html', 'header-placeholder');
+includeHTML('footer.html', 'footer-placeholder');
+     </script>
+</body>
+</html>
